@@ -1,0 +1,30 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontSize 13
+skinparam ArrowColor #444444
+title VAPD: процес «Обробка замовлення» (StyleHub)
+
+rectangle "1. Прийом замовлення\n(VA)" as S1 #C5E0B4
+rectangle "2. Ручне перенесення замовлення в Excel\n(NVA)" as S2 #F4B183
+rectangle "3. Перевірка наявності товару\n(BVA)" as S3 #FFE699
+rectangle "4. Перевірка оплати\n(BVA)" as S4 #FFE699
+rectangle "5. Очікування підтвердження складу\n(NVA)" as S5 #F4B183
+rectangle "6. Пакування товару\n(VA)" as S6 #C5E0B4
+rectangle "7. Відправка та доставка клієнту\n(VA)" as S7 #C5E0B4
+rectangle "8. Формування звіту про продаж\n(BVA)" as S8 #FFE699
+
+S1 -down-> S2
+S2 -down-> S3
+S3 -down-> S4
+S4 -down-> S5
+S5 -down-> S6
+S6 -down-> S7
+S7 -down-> S8
+
+legend right
+  |= Колір |= Тип дії |
+  |<#C5E0B4>| VA — створює додану вартість |
+  |<#FFE699>| BVA — необхідна для бізнесу |
+  |<#F4B183>| NVA — не створює цінності |
+endlegend
+@enduml
